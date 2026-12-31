@@ -2,9 +2,21 @@ name: APK Build
 
 on:
   push:
+    branches:
+      - 'feature/http-proxy-custom-payload'
     tags:
       - 'v*'
+  pull_request:
+    branches:
+      - 'feature/http-proxy-custom-payload'
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: slipnet-apk-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   OPENSSL_VERSION: "3.0.15"
